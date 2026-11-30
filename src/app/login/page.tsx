@@ -1,3 +1,4 @@
+// login form
 "use client";
 
 import Link from "next/link";
@@ -7,8 +8,10 @@ import { getBrowserSupabase } from "@/lib/supabase-browser";
 export default function LoginPage() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  // handle login
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // console.log("login attempt");
     setMessage("");
     setBusy(true);
     const form = new FormData(event.currentTarget);

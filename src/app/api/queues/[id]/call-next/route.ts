@@ -1,3 +1,4 @@
+// call next customer in queue
 import { NextResponse } from "next/server";
 import { getServerSupabase } from "@/lib/supabase";
 import { callNext } from "@/lib/services/queue";
@@ -18,6 +19,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   try {
     const ticket = await callNext(supabase, id);
     const appUrl = getAppUrl(new URL(request.url).origin);
+    // send push notifications (best effort)
     try {
       await notifyTicketCalled(ticket.id, `${appUrl}/ticket/${ticket.access_token}`);
       await notifyQueueProximity(id, appUrl);

@@ -1,3 +1,4 @@
+// eslint config
 import js from "@eslint/js";
 import { FlatCompat } from "@eslint/eslintrc";
 import { dirname } from "node:path";

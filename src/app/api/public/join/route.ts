@@ -1,3 +1,4 @@
+// public join queue endpoint
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getServerSupabase } from "@/lib/supabase";
@@ -22,6 +23,7 @@ export async function POST(request: Request) {
     if (!isTrustedMutation(request)) {
       return NextResponse.json({ error: "Request origin is not allowed." }, { status: 403 });
     }
+    // rate limit to prevent spam
     if (!checkRateLimit(`public-join:${getClientAddress(request)}`, 5, 60_000)) {
       return NextResponse.json(
         { error: "Too many join attempts. Please wait a minute and try again." },

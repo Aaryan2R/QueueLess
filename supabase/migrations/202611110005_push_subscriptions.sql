@@ -1,3 +1,4 @@
+-- push notification subscriptions table
 create table if not exists public.push_subscriptions (
   id uuid primary key default gen_random_uuid(),
   ticket_id uuid not null references public.tickets(id) on delete cascade,

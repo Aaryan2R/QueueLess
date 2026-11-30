@@ -1,3 +1,4 @@
+// customer confirms arrival
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getServerSupabase } from "@/lib/supabase";

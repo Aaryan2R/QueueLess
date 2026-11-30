@@ -1,3 +1,4 @@
+// create business endpoint
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getServerSupabase } from "@/lib/supabase";
@@ -22,6 +23,7 @@ export async function POST(request: Request) {
       data: { user }
     } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: "You must be logged in." }, { status: 401 });
+    // validate input
     const input = schema.parse(await request.json());
     const business = await createBusiness(supabase, user.id, input);
     return NextResponse.json({ business }, { status: 201 });

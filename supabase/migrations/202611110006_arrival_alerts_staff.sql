@@ -1,3 +1,5 @@
+-- arrival window and staff alert system
+-- this was the hardest migration to get right
 alter table public.tickets
   add column if not exists missed_turn_count integer not null default 0
     check (missed_turn_count between 0 and 2),

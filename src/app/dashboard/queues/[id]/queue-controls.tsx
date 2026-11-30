@@ -30,6 +30,8 @@ export default function QueueControls({
     }
   }
   async function setStatus(nextStatus: "ACTIVE" | "PAUSED") {
+    if (nextStatus === "PAUSED" && !window.confirm("Pause this queue? New customers won't be able to join.")) return;
+    setMessage("");
     setBusy(true);
     try {
       const response = await fetch(`/api/queues/${queueId}/status`, {
@@ -38,7 +40,10 @@ export default function QueueControls({
         body: JSON.stringify({ status: nextStatus })
       });
       if (!response.ok) setMessage((await response.json()).error);
-      else router.refresh();
+      else {
+        setMessage("");
+        router.refresh();
+      }
     } catch {
       setMessage("Network error. Please try again.");
     } finally {

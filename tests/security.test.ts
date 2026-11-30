@@ -1,3 +1,4 @@
+// security unit tests
 import { describe, expect, it } from "vitest";
 import {
   checkRateLimit,
@@ -38,6 +39,7 @@ describe("idempotencyKeySchema", () => {
   });
 });
 
+// test rate limiting
 describe("checkRateLimit", () => {
   it("blocks requests after the configured limit and resets after the window", async () => {
     const key = `test-rate-limit-${crypto.randomUUID()}`;
@@ -184,6 +186,8 @@ describe("getClientAddress", () => {
   });
 });
 
+// test ticket state transitions
+// TODO: add more tests for edge cases
 describe("isValidTicketTransition", () => {
   it("allows only valid staff transitions", () => {
     expect(isValidTicketTransition("WAITING", "CALLED")).toBe(true);

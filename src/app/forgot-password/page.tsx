@@ -1,3 +1,4 @@
+// password reset request
 "use client";
 
 import Link from "next/link";
@@ -15,6 +16,7 @@ export default function ForgotPasswordPage() {
     setMessage("");
     const form = new FormData(event.currentTarget);
     try {
+      // send reset email
       const { error } = await getBrowserSupabase().auth.resetPasswordForEmail(String(form.get("email")), {
         redirectTo: `${getAppUrl(window.location.origin)}/auth/callback?next=/reset-password`
       });

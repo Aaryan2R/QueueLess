@@ -1,3 +1,4 @@
+// staff management endpoints
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getServerSupabase } from "@/lib/supabase";
@@ -6,6 +7,7 @@ import { isTrustedMutation, publicError } from "@/lib/security";
 const addSchema = z.object({ email: z.string().trim().email().max(320) });
 const removeSchema = z.object({ assignmentId: z.string().uuid() });
 
+// check if owner
 async function requireOwner(request: Request) {
   const supabase = await getServerSupabase();
   const {

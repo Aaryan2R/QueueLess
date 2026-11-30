@@ -1,3 +1,4 @@
+-- atomic business + queue creation
 create or replace function public.create_business_with_queue(input_name text, input_slug text)
 returns public.businesses
 language plpgsql

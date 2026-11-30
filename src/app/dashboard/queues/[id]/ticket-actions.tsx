@@ -27,7 +27,13 @@ export default function TicketActions({ ticketId, status }: { ticketId: string; 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
+  const destructive = new Set<NextStatus>(["NO_SHOW", "CANCELLED"]);
+
   async function updateStatus(nextStatus: NextStatus) {
+    if (destructive.has(nextStatus)) {
+      const label = nextStatus === "NO_SHOW" ? "mark this customer as no-show" : "cancel this ticket";
+      if (!window.confirm(`Are you sure you want to ${label}? This cannot be undone.`)) return;
+    }
     setBusy(true);
     setError("");
 

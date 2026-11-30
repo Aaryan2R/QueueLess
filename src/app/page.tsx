@@ -1,3 +1,4 @@
+// landing page
 import Link from "next/link";
 
 export default function HomePage() {
@@ -46,6 +47,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      {/* features section */}
       <section id="how-it-works" className="page">
         <div className="grid">
           <div className="card">

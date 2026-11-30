@@ -1,3 +1,4 @@
+// update password page
 "use client";
 
 import Link from "next/link";
@@ -15,6 +16,7 @@ export default function ResetPasswordPage() {
     const form = new FormData(event.currentTarget);
     const password = String(form.get("password"));
     const confirmation = String(form.get("confirmation"));
+    // TODO: add password strength meter
     if (password !== confirmation) {
       setMessage("Passwords do not match.");
       setBusy(false);

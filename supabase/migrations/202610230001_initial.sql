@@ -1,3 +1,4 @@
+-- main tables and setup
 create extension if not exists pgcrypto;
 
 do $$
@@ -96,6 +97,7 @@ create table if not exists public.ticket_status_history (
   created_at timestamptz not null default now()
 );
 
+-- functions for queue operations
 create or replace function public.is_business_member(target_business_id uuid)
 returns boolean language sql stable security definer set search_path = public as $$
   select exists (
@@ -251,6 +253,7 @@ returns boolean language sql stable security definer set search_path = public as
   );
 $$;
 
+-- rls policies
 alter table public.profiles enable row level security;
 alter table public.businesses enable row level security;
 alter table public.staff_assignments enable row level security;

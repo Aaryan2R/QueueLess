@@ -1,8 +1,29 @@
-node_modules
-.next
-out
+# dependencies
+node_modules/
+
+# next.js build
+.next/
+out/
+
+# env files
 .env
 .env.local
+.env*.local
+
+# vercel
 .vercel
+
+# misc
 *.log
 *.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+# supabase local
+supabase/.temp/
+
+# ide
+.idea/
+.vscode/
+*.swp
+*.swo

@@ -1,3 +1,4 @@
+// change ticket status (called, served, no-show etc)
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getServerSupabase } from "@/lib/supabase";
@@ -24,6 +25,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       return NextResponse.json({ error: "You must be logged in." }, { status: 401 });
     }
 
+    // update the ticket status
     const ticket = await changeTicketStatus(supabase, id, input.status);
     return NextResponse.json({ ticket });
   } catch (error) {

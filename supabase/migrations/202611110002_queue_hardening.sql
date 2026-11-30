@@ -1,3 +1,4 @@
+-- add queue hardening features
 create index if not exists idx_tickets_queue_status
   on public.tickets(queue_id, status);
 

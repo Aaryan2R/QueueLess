@@ -1,4 +1,7 @@
+// service worker for push notifications
+
 self.addEventListener("push", (event) => {
+  // show notification when push received
   const data = event.data ? event.data.json() : {};
   event.waitUntil(
     self.registration.showNotification(data.title || "QueueLess", {
@@ -9,6 +12,7 @@ self.addEventListener("push", (event) => {
   );
 });
 
+// open the app when user clicks the notification
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   event.waitUntil(clients.openWindow(event.notification.data.url));

@@ -71,7 +71,10 @@ export default async function QueuePage({ params }: { params: Promise<{ id: stri
           <div className="actions" style={{ justifyContent: "space-between", alignItems: "center", marginTop: 0 }}>
             <h2 style={{ margin: 0 }}>Live queue</h2>
             <Link className="button secondary" href={`/dashboard/queues/${queue.id}/analytics`}>
-              View history & analytics
+              View analytics
+            </Link>
+            <Link className="button secondary" href={`/dashboard/queues/${queue.id}/history`}>
+              Ticket history
             </Link>
           </div>
           {(tickets ?? []).length === 0 ? (

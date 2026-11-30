@@ -1,3 +1,4 @@
+// next.js config - security headers
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -9,6 +10,7 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: [
+          // csp headers
           {
             key: "Content-Security-Policy",
             value: `default-src 'self'; script-src ${scriptSource} 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`

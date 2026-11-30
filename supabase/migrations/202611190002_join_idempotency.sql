@@ -1,3 +1,4 @@
+-- prevent duplicate joins with idempotency key
 create table if not exists public.join_idempotency (
   idempotency_key uuid primary key,
   queue_id uuid not null references public.queues(id) on delete cascade,
@@ -34,7 +35,7 @@ begin
   end if;
 
   if input_idempotency_key is not null then
-    perform pg_advisory_xact_lock(hashtext(input_idempotency_key::text));
+    perform pg_advisory_xact_lock(hashtext(input_idempotency_key::text)); -- lock to prevent race condition
 
     select ji.*
     into existing_idempotency

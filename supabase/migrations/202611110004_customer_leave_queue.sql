@@ -1,3 +1,4 @@
+-- let customers cancel their own ticket
 create or replace function public.leave_queue(input_token text)
 returns public.tickets
 language plpgsql

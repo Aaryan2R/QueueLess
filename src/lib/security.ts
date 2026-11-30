@@ -1,5 +1,8 @@
+// security helpers - rate limiting, validation, csrf stuff
 import { z } from "zod";
 
+// simple rate limiter using in-memory map (resets on server restart)
+// TODO: use redis or something for production
 const buckets = new Map<string, { count: number; resetAt: number }>();
 export const ticketTokenSchema = z.string().regex(/^[a-f0-9]{48}$/);
 export const idempotencyKeySchema = z.string().uuid();

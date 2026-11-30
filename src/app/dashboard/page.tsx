@@ -1,3 +1,4 @@
+// main dashboard
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getServerSupabase } from "@/lib/supabase";
@@ -12,6 +13,8 @@ export default async function DashboardPage() {
     data: { user }
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
+
+  // fetch businesses and queues
   const { data: ownedBusinesses } = await supabase
     .from("businesses")
     .select("id,name,slug,owner_id")
@@ -63,6 +66,7 @@ export default async function DashboardPage() {
           <p className="muted">Create a queue, share its QR link, and let your team call customers in order.</p>
         </div>
       </div>
+      {/* show stats cards */}
       <div className="grid">
         <div className="card">
           <div className="muted">Businesses</div>
@@ -82,9 +86,14 @@ export default async function DashboardPage() {
           <div className="card" key={business.id}>
             <h2>{business.name}</h2>
             {business.owner_id === user.id && (
-              <Link className="muted" href={`/dashboard/businesses/${business.id}/staff`}>
-                Manage staff
-              </Link>
+              <div className="actions" style={{ marginTop: 0, gap: 14 }}>
+                <Link className="muted" href={`/dashboard/businesses/${business.id}/staff`}>
+                  Manage staff
+                </Link>
+                <Link className="muted" href={`/dashboard/businesses/${business.id}/settings`}>
+                  Business settings
+                </Link>
+              </div>
             )}
             {(queues ?? [])
               .filter((q) => q.business_id === business.id)

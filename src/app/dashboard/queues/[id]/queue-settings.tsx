@@ -16,12 +16,14 @@ export default function QueueSettings({
 }) {
   const router = useRouter();
   const [message, setMessage] = useState("");
+  const [isError, setIsError] = useState(false);
   const [busy, setBusy] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
     setMessage("");
+    setIsError(false);
     const form = new FormData(event.currentTarget);
     try {
       const response = await fetch(`/api/queues/${queueId}`, {
@@ -35,12 +37,14 @@ export default function QueueSettings({
       });
       const body = await response.json();
       if (!response.ok) {
+        setIsError(true);
         setMessage(body.error ?? "Unable to update queue settings.");
         return;
       }
       setMessage("Queue settings saved.");
       router.refresh();
     } catch {
+      setIsError(true);
       setMessage("Network error. Please try again.");
     } finally {
       setBusy(false);
@@ -71,7 +75,7 @@ export default function QueueSettings({
       <button className="button" disabled={busy} type="submit">
         {busy ? "Saving..." : "Save settings"}
       </button>
-      {message && <div className="notice">{message}</div>}
+      {message && <div className={`notice ${isError ? "error" : "success"}`}>{message}</div>}
     </form>
   );
 }

@@ -1,8 +1,6 @@
--- Fix infinite recursion in RLS policies.
--- The problem: inline subqueries in policies trigger RLS on other tables,
--- which have policies that query back, creating cycles.
--- The fix: wrap all cross-table checks in SECURITY DEFINER functions
--- (which bypass RLS), breaking the cycle.
+-- fix rls recursion issue with helper functions
+-- the problem was policies triggering RLS on other tables causing infinite loops
+-- wrapping checks in security definer functions breaks the cycle
 
 -- 1. Helper: current user owns this business? (bypasses RLS)
 create or replace function public.is_business_owner(target_business_id uuid)

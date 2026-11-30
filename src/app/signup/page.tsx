@@ -1,3 +1,4 @@
+// signup page
 "use client";
 
 import Link from "next/link";
@@ -7,10 +8,12 @@ import { getAppUrl } from "@/lib/app-url";
 
 export default function SignupPage() {
   const [message, setMessage] = useState("");
+  const [isError, setIsError] = useState(false);
   const [busy, setBusy] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setMessage("");
+    setIsError(false);
     setBusy(true);
     const form = new FormData(event.currentTarget);
     try {
@@ -22,8 +25,9 @@ export default function SignupPage() {
         }
       });
       if (error) throw error;
-      setMessage("Account created. Check your email if confirmation is enabled, then log in.");
+      setMessage("Account created! Check your email to confirm, then log in.");
     } catch (error) {
+      setIsError(true);
       setMessage(error instanceof Error ? error.message : "Unable to create your account.");
     } finally {
       setBusy(false);
@@ -37,7 +41,7 @@ export default function SignupPage() {
         </Link>
         <h1>Start simply.</h1>
         <p className="muted">Create an owner account and set up your first queue.</p>
-        {message && <div className="notice success">{message}</div>}
+        {message && <div className={`notice ${isError ? "error" : "success"}`}>{message}</div>}
         <form className="form" onSubmit={submit}>
           <label>
             Email
@@ -47,6 +51,7 @@ export default function SignupPage() {
             Password
             <input name="password" type="password" minLength={8} required />
           </label>
+          {/* TODO: add password confirmation field */}
           <button className="button" disabled={busy} type="submit">
             {busy ? "Creating account..." : "Create account"}
           </button>

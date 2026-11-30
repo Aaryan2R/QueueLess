@@ -1,3 +1,4 @@
+// create business form component
 "use client";
 
 import { FormEvent, useState } from "react";
@@ -44,6 +45,7 @@ export default function CreateBusinessForm() {
         </label>
         <label>
           Public slug
+          {/* TODO: auto generate slug from name */}
           <input name="slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="bluebird-cafe" />
         </label>
         <button className="button" disabled={busy} type="submit">

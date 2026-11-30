@@ -1,3 +1,4 @@
+-- security fixes
 create or replace function public.call_next(target_queue_id uuid)
 returns public.tickets
 language plpgsql

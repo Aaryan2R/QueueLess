@@ -1,3 +1,4 @@
+// middleware - refreshes auth session and protects dashboard routes
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -12,7 +13,7 @@ export async function middleware(request: NextRequest) {
       setAll: (cookiesToSet) => cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options))
     }
   });
-  await supabase.auth.getUser();
+  await supabase.auth.getUser(); // refresh the session
   return response;
 }
 

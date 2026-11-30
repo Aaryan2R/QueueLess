@@ -1,3 +1,4 @@
+// check ticket status - used for polling
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getServerSupabase } from "@/lib/supabase";
@@ -17,6 +18,7 @@ export async function POST(request: Request) {
     }
 
     const supabase = await getServerSupabase();
+    // console.log("checking ticket:", token);
     const { data: ticket, error } = await supabase.rpc("expire_ticket_if_needed", { input_token: token });
     if (error) throw new Error(error.message);
     return NextResponse.json({ ticket });
